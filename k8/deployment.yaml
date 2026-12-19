@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aks-webapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: aks-webapp
+  template:
+    metadata:
+      labels:
+        app: aks-webapp
+    spec:
+      containers:
+        - name: webapp
+          image: akswebappregistry123.azurecr.io/aks-webapp:v1
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 128Mi
